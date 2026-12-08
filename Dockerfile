@@ -1,17 +1,19 @@
-# You can change this base image to anything else
-# But make sure to use the correct version of Java
-FROM openjdk:27-ea-trixie
 
-# Copy the source code to the container
+# Use Java 11 base image
+FROM maven:3.9.9-eclipse-temurin-11
+
+# Set working directory
+WORKDIR /app
+
+# Copy source code
 COPY . .
 
-#Install maven and build the application
-RUN apt-get update && \
-    apt-get install -y maven && \
-    mvn package -DskipTest
+# Build Spring Boot application
+RUN mvn clean package -DskipTests
 
-#Expose port 
+# Expose application port
 EXPOSE 8080
 
+# Start Spring Boot application
 # This should not be changed
-CMD ["java","-jar","target/spring-boot-web.jar"]
+CMD ["java", "-jar", "target/spring-boot-web.jar"]
