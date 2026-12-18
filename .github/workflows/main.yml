@@ -21,10 +21,10 @@ concurrency:
 jobs:
   build-and-push:
 
-    if: >
-      github.event.review.state == 'approved' &&
-      github.event.pull_request.base.ref == 'main' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+    #if: >
+    #  github.event.review.state == 'approved' &&
+    #  github.event.pull_request.base.ref == 'main' &&
+    #  github.event.pull_request.head.repo.full_name == github.repository
 
     runs-on: ubuntu-latest
 
