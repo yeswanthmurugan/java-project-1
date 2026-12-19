@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: git-java
+  namespace: java-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: git-java
+  template:
+    metadata:
+      labels:
+        app: git-java
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-secret
+      containers:
+        - name: git-java
+          image: yeswanthm879/git-java:v1.0.0
+          ports:
+            - containerPort: 8080
