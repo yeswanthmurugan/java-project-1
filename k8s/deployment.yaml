@@ -15,7 +15,7 @@ spec:
         app: git-java
     spec:
       containers:
-      - image: yeswanthm879/git-java:v1.0.2
+      - image: yeswanthm879/git-java:v1.0.3
         name: git-java
         ports:
         - containerPort: 8080
