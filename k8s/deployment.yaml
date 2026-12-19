@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: git-project-ui
+  namespace: java-project-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: git-project-ui
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: git-project-ui
+    spec:
+      containers:
+      - image: yeswanthm879/git-java:v1.0.3
+        name: git-project-ui
+        ports:
+        - containerPort: 8080
+        resources: {}
+      imagePullSecrets:
+      - name: dockerhub-secret
+status: {}
