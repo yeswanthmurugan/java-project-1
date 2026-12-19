@@ -12,7 +12,7 @@ public class StartApplication {
 
     @GetMapping("/")
     public String index(final Model model) {
-        model.addAttribute("title", "Welcome sabari/yeswanth/durga/aki to devops leraning........");
+        model.addAttribute("title", "Welcome sabari/yeswanth/durga/aki to devops leraning........now ci/cd is automated");
         model.addAttribute("msg", "This is sample Application. Thanks!!!");
         return "index";
     }
